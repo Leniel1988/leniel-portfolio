@@ -2071,6 +2071,18 @@ footer strong{
 @media(max-width:850px){.hx .hx-person{justify-self:center;width:100%}.ai-stage{width:min(88%,330px)}}
 @media(prefers-reduced-motion:reduce){.ai-stage,.ai-ring{animation:none}.ai-say span{animation:none}.ai-say span:nth-child(2){opacity:1}}
 </style>
+<style id="ai-full">
+.ai-stage{width:min(100%,calc((100vh - 200px) * .69));max-width:520px}
+.ai-ring{left:2%;top:1%;width:80%}
+.ai-me{-webkit-mask-image:linear-gradient(#000 94%,transparent);mask-image:linear-gradient(#000 94%,transparent);transform-origin:bottom;animation:aiBreathe 5s ease-in-out infinite alternate}
+.ai-say{bottom:4%}
+.hx .hero-buttons{flex-wrap:wrap}
+.hx-person{padding-bottom:0}
+@media(min-width:851px){.hx .hx-person{align-self:start}.ai-stage{animation:none}}
+@keyframes aiBreathe{to{transform:scale(1.015)}}
+@media(max-width:850px){.ai-stage{width:min(92%,360px)}}
+@media(prefers-reduced-motion:reduce){.ai-me{animation:none}}
+</style>
 </head>
 
 
@@ -2140,12 +2152,12 @@ footer strong{
     <h1>HI, I'M<span>LENIEL.</span></h1>
     <p class="hx-text"><strong>Ideas made visual.</strong> I create AI-powered ads, product videos and social content with creative direction, prompting and editing.</p>
     <button type="button" class="hx-intro" id="hxOpen">▶ Meet my introduction</button>
-    <div class="hero-buttons"><a href="#portfolio" class="btn btn-primary">View My Work</a><a href="#contact" class="btn btn-outline">Let's Work Together →</a></div>
+    <div class="hero-buttons"><a href="#portfolio" class="btn btn-primary">View My Work</a><a href="#contact" class="btn btn-outline">Let's Work Together →</a><a href="Leniel_Bayoran_AI_Video_Editor_CV.pdf" class="btn btn-outline" download>Download My CV ↓</a></div>
   </div>
   <div class="hx-person">
     <div class="ai-stage">
       <span class="ai-ring" aria-hidden="true"></span>
-      <picture><source media="(prefers-reduced-motion:reduce)" srcset="leniel-alpha-still.webp"><img class="ai-me" src="leniel-alpha.webp" width="540" height="960" alt="Leniel Bayoran"></picture>
+      <img class="ai-me" src="leniel-full.webp" width="541" height="780" alt="Leniel Bayoran">
       <div class="ai-say"><span>Hi, I'm Leniel 👋</span><span>AI Video Editor</span><span>Product ads · AI drama · Shorts</span><span>From prompt to final cut</span><span>Open to work ✅</span></div>
     </div>
   </div>
