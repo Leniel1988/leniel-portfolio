@@ -2041,7 +2041,20 @@ footer strong{
 .lv-title{font-weight:700;font-size:14px}
 .hx-skip{position:absolute;z-index:4;right:20px;top:90px;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:30px;padding:8px 16px;font-size:13px;text-decoration:none;background:rgba(3,10,20,.7)}
 </style>
-<style>.featured-video video{max-height:75vh;object-fit:contain}@media(max-width:850px){.hx-skip{top:24px}}</style></head>
+<style>.featured-video video{max-height:75vh;object-fit:contain}@media(max-width:850px){.hx-skip{top:24px}}</style><style>
+.dv-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.dv-tabs button{background:transparent;color:#fff;border:1px solid rgba(77,228,247,.4);border-radius:30px;padding:11px 20px;font-weight:700;cursor:pointer}
+.dv-tabs button[aria-selected=true]{background:#4de4f7;color:#02070d}
+.dv-more{margin:40px 0 18px}
+.dv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.dv{display:block;padding:0;text-align:left;background:#061522;color:#fff;border:1px solid rgba(77,228,247,.25);border-radius:16px;overflow:hidden;cursor:pointer}
+.dv-pic{display:block;position:relative;aspect-ratio:4/5;background:#02070d}
+.dv-pic img{width:100%;height:100%;object-fit:cover}
+.dv-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;line-height:56px;text-align:center;border-radius:50%;background:rgba(3,10,20,.75);border:1px solid #4de4f7}
+.dv-name{display:block;padding:14px;font-weight:700;font-size:14px}
+.lv-stage{min-height:0}.lv-stage iframe{width:100%;height:100%;border:0}
+</style>
+</head>
 
 
 <body>
@@ -2264,7 +2277,13 @@ document.getElementById('hxClose').onclick=function(){d.close()};d.addEventListe
          FEATURED PROJECT - WOW
     ====================================================== -->
 
-    <article
+    <div class="dv-tabs" role="tablist">
+<button type="button" role="tab" aria-selected="true" data-tab="ads">Ads (14)</button>
+<button type="button" role="tab" aria-selected="false" data-tab="drama">AI Drama (1)</button>
+<button type="button" role="tab" aria-selected="false" data-tab="story">Story Line (2)</button>
+</div>
+<div class="dv-panel" data-panel="ads">
+<article
         class="featured-project reveal"
     >
 
@@ -2803,6 +2822,9 @@ document.getElementById('hxClose').onclick=function(){d.close()};d.addEventListe
     </div>
 
 
+<h3 class="dv-more">More video ads</h3><div class="dv-grid"><button type="button" class="dv" data-drive="1gSQ-zEdXOyO4Ozi8GWumX3jUK2c_rR3O" data-title="You Won’t Regret Giving Me the Opportunity"><span class="dv-pic"><img src="https://drive.google.com/thumbnail?id=1gSQ-zEdXOyO4Ozi8GWumX3jUK2c_rR3O&sz=w600" alt="" loading="lazy" onerror="this.remove()"><span class="dv-play">▶</span></span><span class="dv-name">You Won’t Regret Giving Me the Opportunity</span></button><button type="button" class="dv" data-drive="1FZusKkM2mhWcREcdD5xUbPjOG7LCt0RK" data-title="Volufine Video Ad 1"><span class="dv-pic"><img src="https://drive.google.com/thumbnail?id=1FZusKkM2mhWcREcdD5xUbPjOG7LCt0RK&sz=w600" alt="" loading="lazy" onerror="this.remove()"><span class="dv-play">▶</span></span><span class="dv-name">Volufine Video Ad 1</span></button><button type="button" class="dv" data-drive="10jFCcWdMneRPaxtjTdEMoF0WNsG6CpBN" data-title="Volufine Video Ad 2"><span class="dv-pic"><img src="https://drive.google.com/thumbnail?id=10jFCcWdMneRPaxtjTdEMoF0WNsG6CpBN&sz=w600" alt="" loading="lazy" onerror="this.remove()"><span class="dv-play">▶</span></span><span class="dv-name">Volufine Video Ad 2</span></button><button type="button" class="dv" data-drive="1K00gT8ibzp6NUOO9B6lHY_V6iDWDkS4c" data-title="Volufine Video Ad 3"><span class="dv-pic"><img src="https://drive.google.com/thumbnail?id=1K00gT8ibzp6NUOO9B6lHY_V6iDWDkS4c&sz=w600" alt="" loading="lazy" onerror="this.remove()"><span class="dv-play">▶</span></span><span class="dv-name">Volufine Video Ad 3</span></button><button type="button" class="dv" data-drive="1oTrzuUud0u8dGYzrpLaAh4cB3FLS4tgC" data-title="Volufine Video Ad 4"><span class="dv-pic"><img src="https://drive.google.com/thumbnail?id=1oTrzuUud0u8dGYzrpLaAh4cB3FLS4tgC&sz=w600" alt="" loading="lazy" onerror="this.remove()"><span class="dv-play">▶</span></span><span class="dv-name">Volufine Video Ad 4</span></button><button type="button" class="dv" data-drive="1OFUWQPeN1x-29XOvWhvPxuJHlroG46XG" data-title="Trio Video Ad"><span class="dv-pic"><img src="https://drive.google.com/thumbnail?id=1OFUWQPeN1x-29XOvWhvPxuJHlroG46XG&sz=w600" alt="" loading="lazy" onerror="this.remove()"><span class="dv-play">▶</span></span><span class="dv-name">Trio Video Ad</span></button><button type="button" class="dv" data-drive="1fAxKRNz3JY6XaKz5U8Osz9vlx-mqBBFp" data-title="Sora Video Ad"><span class="dv-pic"><img src="https://drive.google.com/thumbnail?id=1fAxKRNz3JY6XaKz5U8Osz9vlx-mqBBFp&sz=w600" alt="" loading="lazy" onerror="this.remove()"><span class="dv-play">▶</span></span><span class="dv-name">Sora Video Ad</span></button></div></div>
+<div class="dv-panel" data-panel="drama" hidden><div class="dv-grid"><button type="button" class="dv" data-drive="1SnDqicJGJ09rkrO4gycK-9YzX3vmBApx" data-title="AI Drama: Weight Loss"><span class="dv-pic"><img src="https://drive.google.com/thumbnail?id=1SnDqicJGJ09rkrO4gycK-9YzX3vmBApx&sz=w600" alt="" loading="lazy" onerror="this.remove()"><span class="dv-play">▶</span></span><span class="dv-name">AI Drama: Weight Loss</span></button></div></div>
+<div class="dv-panel" data-panel="story" hidden><div class="dv-grid"><button type="button" class="dv" data-drive="1nBUyddqTkAbMXQQ9TJaM4SwbLhN5u36x" data-title="AI Drama Storyline"><span class="dv-pic"><img src="https://drive.google.com/thumbnail?id=1nBUyddqTkAbMXQQ9TJaM4SwbLhN5u36x&sz=w600" alt="" loading="lazy" onerror="this.remove()"><span class="dv-play">▶</span></span><span class="dv-name">AI Drama Storyline</span></button><button type="button" class="dv" data-drive="1LHD7E7B2lPUWmM-09FQ42a0ckLuOlfss" data-title="AI Drama Sample Storyline"><span class="dv-pic"><img src="https://drive.google.com/thumbnail?id=1LHD7E7B2lPUWmM-09FQ42a0ckLuOlfss&sz=w600" alt="" loading="lazy" onerror="this.remove()"><span class="dv-play">▶</span></span><span class="dv-name">AI Drama Sample Storyline</span></button></div></div>
 </div>
 
 </section>
@@ -3576,23 +3598,30 @@ t.forEach(function(el,i){var k=18+(i%3)*14;el.style.transform='translate('+(-x*k
 </script>
 <dialog class="lv" id="lv" aria-label="Video viewer">
 <div class="lv-top"><span class="lv-title" id="lvTitle"></span><button type="button" id="lvClose">✕ Close</button></div>
-<video id="lvVideo" controls playsinline></video>
+<div class="lv-stage" id="lvStage"></div>
 <div class="lv-nav"><button type="button" id="lvPrev">← Previous</button><span id="lvCount"></span><button type="button" id="lvNext">Next →</button></div>
 </dialog>
 <script>
 (function(){
-var boxes=[].slice.call(document.querySelectorAll('.featured-video,.project-video'));
-var d=document.getElementById('lv'),v=document.getElementById('lvVideo'),i=0;
-function show(n){i=(n+boxes.length)%boxes.length;var b=boxes[i],h=b.closest('article').querySelector('h3');
-v.src=b.querySelector('source').getAttribute('src');document.getElementById('lvTitle').textContent=h.textContent.trim();
-document.getElementById('lvCount').textContent=(i+1)+' of '+boxes.length;v.muted=false;v.play().catch(function(){});}
-boxes.forEach(function(b,n){var btn=document.createElement('button');btn.type='button';btn.className='lv-open';btn.textContent='⛶ Full screen';
-btn.onclick=function(){document.querySelectorAll('video[controls]').forEach(function(x){x.pause()});d.showModal();document.body.style.overflow='hidden';show(n)};b.appendChild(btn);});
+var d=document.getElementById('lv'),stage=document.getElementById('lvStage'),list=[],i=0;
+function $(q){return [].slice.call(document.querySelectorAll(q))}
+function show(n){i=(n+list.length)%list.length;var it=list[i],el;stage.innerHTML='';
+if(it.dataset.drive){el=document.createElement('iframe');el.src='https://drive.google.com/file/d/'+it.dataset.drive+'/preview';el.allow='autoplay; fullscreen';el.allowFullscreen=true;el.title=it.dataset.title;}
+else{el=document.createElement('video');el.controls=true;el.playsInline=true;el.src=it.querySelector('source').getAttribute('src');}
+stage.appendChild(el);if(el.play)el.play().catch(function(){});
+document.getElementById('lvTitle').textContent=it.dataset.title||it.closest('article').querySelector('h3').textContent.trim();
+document.getElementById('lvCount').textContent=(i+1)+' of '+list.length;
+document.getElementById('lvPrev').hidden=document.getElementById('lvNext').hidden=list.length<2;}
+function open(it){list=$('.dv-panel:not([hidden]) .featured-video,.dv-panel:not([hidden]) .project-video,.dv-panel:not([hidden]) .dv');
+$('video[controls]').forEach(function(v){v.pause()});d.showModal();document.body.style.overflow='hidden';show(list.indexOf(it));}
+$('.featured-video,.project-video').forEach(function(b){var btn=document.createElement('button');btn.type='button';btn.className='lv-open';btn.textContent='⛶ Full screen';btn.onclick=function(){open(b)};b.appendChild(btn);});
+$('.dv').forEach(function(b){b.onclick=function(){open(b)}});
+$('.dv-tabs button').forEach(function(t){t.onclick=function(){$('.dv-tabs button').forEach(function(o){o.setAttribute('aria-selected',o===t)});
+$('.dv-panel').forEach(function(p){p.hidden=p.dataset.panel!==t.dataset.tab});$('.dv-panel video').forEach(function(v){v.pause()});};});
 document.getElementById('lvPrev').onclick=function(){show(i-1)};
 document.getElementById('lvNext').onclick=function(){show(i+1)};
 document.getElementById('lvClose').onclick=function(){d.close()};
-d.addEventListener('close',function(){v.pause();v.removeAttribute('src');v.load();document.body.style.overflow=''});
-d.addEventListener('keydown',function(e){if(e.target===v)return;if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
+d.addEventListener('close',function(){stage.innerHTML='';document.body.style.overflow=''});
 })();
 </script>
 </body>
