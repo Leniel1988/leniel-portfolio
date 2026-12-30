@@ -56,7 +56,12 @@ body{
         "Segoe UI",
         sans-serif;
 
-    background:var(--bg);
+    background:
+        radial-gradient(ellipse at 12% 8%, rgba(25,115,170,.20), transparent 34%),
+        radial-gradient(ellipse at 88% 32%, rgba(92,55,190,.15), transparent 32%),
+        radial-gradient(ellipse at 48% 88%, rgba(0,174,190,.10), transparent 38%),
+        linear-gradient(145deg, #020711 0%, #061321 48%, #030b17 100%);
+    background-attachment:fixed;
     color:var(--white);
     line-height:1.65;
     overflow-x:hidden;
@@ -70,17 +75,11 @@ body::before{
     z-index:-1;
 
     background:
-        radial-gradient(
-            circle at 15% 15%,
-            rgba(37,216,245,.055),
-            transparent 28%
-        ),
-
-        radial-gradient(
-            circle at 85% 35%,
-            rgba(59,130,246,.055),
-            transparent 30%
-        );
+        radial-gradient(ellipse at 18% 18%, rgba(37,216,245,.075), transparent 32%),
+        radial-gradient(ellipse at 82% 42%, rgba(124,108,255,.065), transparent 34%),
+        linear-gradient(rgba(119,205,255,.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(119,205,255,.018) 1px, transparent 1px);
+    background-size:auto, auto, 72px 72px, 72px 72px;
 }
 
 a{
@@ -219,24 +218,10 @@ nav{
         70px 0 55px;
 
     background:
-        radial-gradient(
-            circle at 77% 48%,
-            rgba(37,216,245,.13),
-            transparent 27%
-        ),
-
-        radial-gradient(
-            circle at 10% 20%,
-            rgba(59,130,246,.08),
-            transparent 28%
-        ),
-
-        linear-gradient(
-            135deg,
-            #020912,
-            #031421 55%,
-            #020b13
-        );
+        radial-gradient(ellipse at 78% 42%, rgba(37,216,245,.20), transparent 31%),
+        radial-gradient(ellipse at 12% 18%, rgba(80,105,255,.16), transparent 34%),
+        radial-gradient(ellipse at 55% 100%, rgba(124,108,255,.11), transparent 40%),
+        linear-gradient(135deg, #020711 0%, #071a2b 52%, #030b17 100%);
 }
 
 .hero::before{
@@ -926,13 +911,9 @@ nav{
 
 .portfolio{
     background:
-        radial-gradient(
-            circle at 90% 25%,
-            rgba(59,130,246,.055),
-            transparent 27%
-        ),
-
-        #020d16;
+        radial-gradient(ellipse at 92% 18%, rgba(64,110,255,.11), transparent 32%),
+        radial-gradient(ellipse at 8% 82%, rgba(0,194,204,.065), transparent 30%),
+        linear-gradient(180deg, #030d19 0%, #061321 100%);
 }
 
 .featured-project{
@@ -1416,13 +1397,9 @@ nav{
 
 .about{
     background:
-        radial-gradient(
-            circle at 85% 50%,
-            rgba(59,130,246,.05),
-            transparent 30%
-        ),
-
-        #03131f;
+        radial-gradient(ellipse at 85% 50%, rgba(91,75,210,.12), transparent 34%),
+        radial-gradient(ellipse at 12% 20%, rgba(37,216,245,.055), transparent 28%),
+        linear-gradient(135deg, #04111e, #071827);
 }
 
 .about-grid{
@@ -1523,7 +1500,9 @@ nav{
 ========================================================= */
 
 .tools{
-    background:#020d16;
+    background:
+        radial-gradient(ellipse at 18% 45%, rgba(37,216,245,.075), transparent 32%),
+        linear-gradient(160deg, #020b16, #061522);
 }
 
 .tools-grid{
@@ -1569,7 +1548,9 @@ nav{
 ========================================================= */
 
 .contact{
-    background:#03131f;
+    background:
+        radial-gradient(ellipse at 50% 100%, rgba(37,216,245,.10), transparent 42%),
+        linear-gradient(145deg, #04111e, #071a29);
 }
 
 .contact-box{
