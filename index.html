@@ -3623,6 +3623,41 @@ document.getElementById('lvClose').onclick=function(){d.close()};
 d.addEventListener('close',function(){stage.innerHTML='';document.body.style.overflow=''});
 })();
 </script>
+<canvas id="editbg" aria-hidden="true"></canvas>
+<style>#editbg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.8}section.portfolio,section.services,section.process,section.about,section.tools,section.contact{background:transparent!important}footer{background-color:rgba(2,9,18,.6)}@media(max-width:700px){#editbg{opacity:.55}}</style>
+<script>
+(function(){
+var c=document.getElementById('editbg'),x=c.getContext('2d'),W,H,pts=[],still=matchMedia('(prefers-reduced-motion:reduce)').matches,last=0;
+function size(){var r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);
+pts=[];for(var i=0,n=Math.min(70,W/18);i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,a:(Math.random()-.5)*12,b:(Math.random()-.5)*12});draw(0);}
+function col(a){return 'rgba(77,228,247,'+a+')'}
+function draw(t){x.clearRect(0,0,W,H);var i,j,p,q,px,py;
+/* AI network */
+var P=pts.map(function(p){return[((p.x+p.a*t)%W+W)%W,((p.y+p.b*t)%H+H)%H]});
+x.lineWidth=1;for(i=0;i<P.length;i++){p=P[i];x.fillStyle=col(.45);x.fillRect(p[0],p[1],2,2);
+for(j=i+1;j<P.length;j++){q=P[j];var d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d<130){x.strokeStyle=col(.14*(1-d/130));x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke();}}}
+/* film strips down both sides */
+[8,W-34].forEach(function(fx,k){x.fillStyle=col(.05);x.fillRect(fx,0,26,H);x.fillStyle=col(.22);
+for(py=-28+((t*(k?-18:18))%28+28)%28;py<H;py+=28){x.fillRect(fx+4,py,6,10);x.fillRect(fx+16,py,6,10);}});
+x.save();x.globalAlpha=.6;/* timecode ruler */
+x.font='11px monospace';var off=(t*30)%120;x.fillStyle=col(.35);
+for(px=-off;px<W;px+=12){var major=Math.round((px+t*30)/12)%10===0;x.fillRect(px,H-150,1,major?10:4);
+if(major){var s=Math.round((px+t*30)/120);x.fillText('00:'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0'),px+4,H-156);}}
+/* timeline tracks */
+var cols=['77,228,247','139,92,246','77,228,247'];
+for(i=0;i<3;i++){var y=H-132+i*40,L=[180,120,240,90,160],S=0;L.forEach(function(v){S+=v+8});
+for(px=-((t*30+i*170)%S);px<W;px+=S){var cx=px;L.forEach(function(v,n){
+x.fillStyle='rgba('+cols[i]+',.09)';x.fillRect(cx,y,v,30);x.strokeStyle='rgba('+cols[i]+',.3)';x.strokeRect(cx+.5,y+.5,v,30);
+x.fillStyle='rgba('+cols[i]+',.28)';
+if(i===2){for(var w=4;w<v-3;w+=5){var a=3+Math.abs(Math.sin(w*.37+n)*Math.cos(w*.13))*20;x.fillRect(cx+w,y+15-a/2,2,a);}}
+else{for(var f=6;f<v-30;f+=36)x.fillRect(cx+f,y+7,26,16);}
+cx+=v+8;});}}
+x.restore();/* playhead */
+var mid=W*.5;x.fillStyle=col(.4);x.fillRect(mid,H-166,2,166);x.beginPath();x.moveTo(mid-7,H-170);x.lineTo(mid+9,H-170);x.lineTo(mid+1,H-159);x.fill();}
+function loop(ms){requestAnimationFrame(loop);if(ms-last<33||document.hidden)return;last=ms;draw(ms/1000);}
+addEventListener('resize',size);size();if(!still)requestAnimationFrame(loop);
+})();
+</script>
 </body>
 
 </html>
