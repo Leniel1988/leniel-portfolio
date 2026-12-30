@@ -1951,158 +1951,68 @@ footer strong{
 
 
 /* =========================================================
-   ANIMATED HERO AVATAR — FULL FRAME VIEW
-   Shows the complete portrait without cropping.
+   HERO AVATAR — RESPONSIVE, FULL-FRAME PRESENTATION
+   Keep the hero column as a layout container. Apply sizing and
+   clipping only to the actual video element.
 ========================================================= */
-.hero-image video,
-.hero-visual video,
-.hero-media video,
-.hero-right video {
-    width: 100%;
-    height: 100%;
-    object-fit: contain !important;
-    object-position: center center !important;
+
+.hero-visual {
+    min-width: 0;
+    overflow: visible;
+}
+
+.hero-avatar-video {
+    display: block;
+    width: min(100%, 470px);
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+    object-position: center center;
+    border-radius: 28px;
     background: #020912;
-    border-radius: inherit;
 }
 
-/* Keep the animated portrait comfortably framed on desktop */
 @media (min-width: 951px) {
-    .hero-image,
-    .hero-visual,
-    .hero-media {
-        min-height: 560px;
+    .hero-visual {
+        min-height: 610px;
+    }
+
+    .hero-avatar-video {
+        max-height: 610px;
     }
 }
 
-/* Responsive full-frame avatar */
 @media (max-width: 950px) {
-    .hero-image video,
-    .hero-visual video,
-    .hero-media video,
-    .hero-right video {
-        object-fit: contain !important;
-        object-position: center center !important;
+    .hero-visual {
+        min-height: 500px;
+        overflow: visible;
+    }
+
+    .hero-avatar-video {
+        width: min(100%, 390px);
+        max-height: none;
+        object-fit: contain;
+        transform: none;
     }
 }
 
-
-
-/* =========================================================
-   FINAL HERO AVATAR POLISH
-   Keeps full portrait visible while improving presentation.
-========================================================= */
-
-/* Remove the hard rectangular look and blend avatar into hero */
-.hero-image,
-.hero-visual,
-.hero-media {
-    border-color: rgba(37, 216, 245, 0.16) !important;
-    box-shadow:
-        0 0 0 1px rgba(37, 216, 245, 0.06),
-        0 22px 70px rgba(0, 0, 0, 0.30),
-        0 0 70px rgba(37, 216, 245, 0.08) !important;
-    overflow: hidden;
-}
-
-/* Full-frame portrait: no cropping */
-.hero-image video,
-.hero-visual video,
-.hero-media video,
-.hero-right video {
-    width: 100%;
-    height: 100%;
-    object-fit: contain !important;
-    object-position: center center !important;
-    background:
-        radial-gradient(circle at 50% 42%,
-        rgba(37,216,245,.10) 0%,
-        rgba(2,9,18,.25) 45%,
-        #020912 78%) !important;
-    border-radius: inherit;
-}
-
-/* Slightly stronger cyan ambience around the avatar area */
-.hero-image::before,
-.hero-visual::before,
-.hero-media::before {
-    opacity: .82 !important;
-}
-
-/* Keep floating creative cards visually separated from the face/body */
-@media (min-width: 951px) {
-    .hero-image,
-    .hero-visual,
-    .hero-media {
-        min-height: 560px;
+@media (max-width: 700px) {
+    .hero-visual {
+        min-height: 410px;
     }
 
-    .floating-card:nth-of-type(1) {
-        transform: translateX(14px);
-    }
-
-    .floating-card:nth-of-type(2) {
-        transform: translateX(26px);
-    }
-
-    .floating-card:nth-of-type(3) {
-        transform: translateX(18px);
+    .hero-avatar-video {
+        width: min(100%, 310px);
     }
 }
 
-/* Preserve clean mobile/tablet behavior */
-@media (max-width: 950px) {
-    .hero-image video,
-    .hero-visual video,
-    .hero-media video,
-    .hero-right video {
-        object-fit: contain !important;
-        object-position: center center !important;
-    }
-}
-
-
-
-/* =========================================================
-   HERO AVATAR — LARGER PORTRAIT
-   Slightly enlarges the 9:16 avatar while keeping the head visible.
-========================================================= */
-@media (min-width: 951px) {
-    .hero-image,
-    .hero-visual,
-    .hero-media,
-    .hero-right {
-        overflow: hidden !important;
+@media (max-width: 430px) {
+    .hero-visual {
+        min-height: 370px;
     }
 
-    .hero-image video,
-    .hero-visual video,
-    .hero-media video,
-    .hero-right video {
-        width: 100% !important;
-        height: 100% !important;
-        object-fit: contain !important;
-        object-position: center 44% !important;
-        transform: scale(1.14);
-        transform-origin: center 44%;
-        background: #020912 !important;
-    }
-
-    /* Push floating cards farther right so the portrait stays cleaner */
-    .floating-card {
-        margin-left: 28px;
-    }
-}
-
-/* Tablet/mobile: keep full frame without desktop zoom */
-@media (max-width: 950px) {
-    .hero-image video,
-    .hero-visual video,
-    .hero-media video,
-    .hero-right video {
-        transform: none !important;
-        object-fit: contain !important;
-        object-position: center center !important;
+    .hero-avatar-video {
+        width: min(100%, 275px);
     }
 }
 
