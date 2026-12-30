@@ -2057,7 +2057,21 @@ footer strong{
 <style>.dv-long .dv-grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.dv-long .dv-pic{aspect-ratio:16/9}.dv-long .dv-pic img{object-fit:contain}.dv-long .dv-more:first-child{margin-top:0}.dv-long{margin-bottom:40px}
 .lv[open]{grid-template-rows:auto minmax(0,1fr) auto auto}.lv-drive{color:#4de4f7;text-align:center;font-size:13px;padding:8px}.lv-drive[hidden]{display:block;visibility:hidden}</style><style>.dv-long .dv-grid{grid-template-columns:repeat(2,1fr);gap:24px}.dv-long .dv-more{font-size:28px;color:#4de4f7}.dv-long .dv{border:2px solid #4de4f7;box-shadow:0 0 34px rgba(34,211,238,.25)}.dv-long .dv-pic{aspect-ratio:4/5}.dv-long .dv-pic img{object-fit:cover}.dv-long .dv-play{width:78px;height:78px;line-height:78px;font-size:24px}.dv-long .dv-name{font-size:19px;padding:18px}
 .dv-badge{position:absolute;z-index:2;left:14px;top:14px;background:#4de4f7;color:#02070d;border-radius:30px;padding:7px 14px;font-weight:800;font-size:12px;text-transform:uppercase}
-@media(max-width:700px){.dv-long .dv-grid{grid-template-columns:1fr}}</style></head>
+@media(max-width:700px){.dv-long .dv-grid{grid-template-columns:1fr}}</style><style id="ai-intro">
+.hx .hx-person{align-self:end}
+.ai-stage{position:relative;width:min(100%,calc(72vh * .5625));max-width:470px;animation:aiFloat 6s ease-in-out infinite alternate}
+.ai-ring{position:absolute;left:-6%;top:5%;width:88%;aspect-ratio:1;border-radius:50%;border:3px solid #4de4f7;box-shadow:0 0 35px #22d3ee,inset 0 0 35px rgba(34,211,238,.6);background:radial-gradient(circle,rgba(59,130,246,.28),transparent 68%);animation:aiPulse 3s ease-in-out infinite alternate}
+.ai-me{position:relative;display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 92%,transparent),linear-gradient(#000 84%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 92%,transparent),linear-gradient(#000 84%,transparent);mask-composite:intersect;filter:drop-shadow(0 0 14px rgba(34,211,238,.35))}
+.ai-say{position:absolute;left:0;right:0;bottom:24%;display:grid;justify-items:center}
+.ai-say span{grid-area:1/1;opacity:0;white-space:nowrap;padding:11px 20px;border-radius:40px;background:rgba(3,14,26,.86);border:1px solid #4de4f7;color:#fff;font-weight:700;font-size:15px;box-shadow:0 0 22px rgba(34,211,238,.45);animation:aiSay 15s infinite}
+.ai-say span:nth-child(2){animation-delay:3s}.ai-say span:nth-child(3){animation-delay:6s}.ai-say span:nth-child(4){animation-delay:9s}.ai-say span:nth-child(5){animation-delay:12s}
+@keyframes aiSay{0%{opacity:0;transform:translateY(16px) scale(.94)}4%,18%{opacity:1;transform:none}22%,100%{opacity:0;transform:translateY(-12px)}}
+@keyframes aiFloat{to{transform:translateY(-10px)}}
+@keyframes aiPulse{to{opacity:.55;transform:scale(1.03)}}
+@media(max-width:850px){.hx .hx-person{justify-self:center;width:100%}.ai-stage{width:min(88%,330px)}}
+@media(prefers-reduced-motion:reduce){.ai-stage,.ai-ring{animation:none}.ai-say span{animation:none}.ai-say span:nth-child(2){opacity:1}}
+</style>
+</head>
 
 
 <body>
@@ -2128,7 +2142,13 @@ footer strong{
     <button type="button" class="hx-intro" id="hxOpen">▶ Meet my introduction</button>
     <div class="hero-buttons"><a href="#portfolio" class="btn btn-primary">View My Work</a><a href="#contact" class="btn btn-outline">Let's Work Together →</a></div>
   </div>
-  <div class="hx-person"><video class="hx-me" src="leniel-hero.mp4" poster="leniel-hero.jpg" autoplay muted loop playsinline aria-label="Leniel Bayoran"></video></div>
+  <div class="hx-person">
+    <div class="ai-stage">
+      <span class="ai-ring" aria-hidden="true"></span>
+      <picture><source media="(prefers-reduced-motion:reduce)" srcset="leniel-alpha-still.webp"><img class="ai-me" src="leniel-alpha.webp" width="540" height="960" alt="Leniel Bayoran"></picture>
+      <div class="ai-say"><span>Hi, I'm Leniel 👋</span><span>AI Video Editor</span><span>Product ads · AI drama · Shorts</span><span>From prompt to final cut</span><span>Open to work ✅</span></div>
+    </div>
+  </div>
 </div>
 <dialog class="hx-dialog" id="hxDialog">
   <button type="button" id="hxClose" aria-label="Close">✕</button>
