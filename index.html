@@ -2084,6 +2084,7 @@ footer strong{
 @media(prefers-reduced-motion:reduce){.ai-me{animation:none}}
 </style>
 <style>.ai-stage .ai-me{animation:none}@media(max-width:850px){.ai-stage{width:min(82%,320px)}}</style>
+<style>.ai-av{position:relative;aspect-ratio:540/900}.ai-av img,.ai-av canvas{position:absolute;inset:0;width:100%;height:100%}.ai-av canvas{opacity:0}.ai-av.on canvas{opacity:1}.ai-av.on img{visibility:hidden}.ai-av video{position:absolute;left:0;bottom:0;width:2px;height:2px;opacity:0;pointer-events:none}</style>
 </head>
 
 
@@ -2158,7 +2159,11 @@ footer strong{
   <div class="hx-person">
     <div class="ai-stage">
       <span class="ai-ring" aria-hidden="true"></span>
-      <picture><source media="(prefers-reduced-motion:reduce)" srcset="leniel-full.webp"><img class="ai-me" src="leniel-avatar-full.webp" width="541" height="900" alt="Leniel Bayoran waving hello"></picture>
+      <div class="ai-me ai-av" role="img" aria-label="Leniel Bayoran waving hello">
+        <img src="leniel-full.webp" width="540" height="900" alt="">
+        <canvas width="540" height="900"></canvas>
+        <video muted loop playsinline preload="auto"><source src="leniel-avatar.stack.webm" type="video/webm"><source src="leniel-avatar.stack.mp4" type="video/mp4"></video>
+      </div>
       <div class="ai-say"><span>Hi, I'm Leniel 👋</span><span>AI Video Editor</span><span>Product ads · AI drama · Shorts</span><span>From prompt to final cut</span><span>Open to work ✅</span></div>
     </div>
   </div>
@@ -3689,6 +3694,36 @@ x.restore();/* playhead */
 var mid=W*.5;x.fillStyle=col(.4);x.fillRect(mid,H-166,2,166);x.beginPath();x.moveTo(mid-7,H-170);x.lineTo(mid+9,H-170);x.lineTo(mid+1,H-159);x.fill();}
 function loop(ms){requestAnimationFrame(loop);if(ms-last<33||document.hidden)return;last=ms;draw(ms/1000);}
 addEventListener('resize',size);size();if(!still)requestAnimationFrame(loop);
+})();
+</script>
+<script>
+(function(){
+  var box=document.querySelector('.ai-av');
+  if(!box||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var v=box.querySelector('video'),c=box.querySelector('canvas'),g=c.getContext('webgl');
+  if(!g)return;
+  function sh(t,s){var o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);return o}
+  var p=g.createProgram();
+  g.attachShader(p,sh(g.VERTEX_SHADER,'attribute vec2 a;varying vec2 t;void main(){t=vec2((a.x+1.)/2.,(1.-a.y)/2.);gl_Position=vec4(a,0.,1.);}'));
+  // top half of the video is colour, bottom half is the transparency
+  g.attachShader(p,sh(g.FRAGMENT_SHADER,'precision mediump float;uniform sampler2D s;varying vec2 t;void main(){vec3 col=texture2D(s,vec2(t.x,t.y*.5)).rgb;float a=texture2D(s,vec2(t.x,.5+t.y*.5)).r;a=clamp((a-.03)*1.06,0.,1.);gl_FragColor=vec4(col*a,a);}'));
+  g.linkProgram(p);g.useProgram(p);
+  g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());
+  g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);
+  var l=g.getAttribLocation(p,'a');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
+  g.bindTexture(g.TEXTURE_2D,g.createTexture());
+  [g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T].forEach(function(k){g.texParameteri(g.TEXTURE_2D,k,g.CLAMP_TO_EDGE)});
+  g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);
+  function draw(){
+    if(v.readyState>=2&&!v.paused){
+      try{g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,v);g.drawArrays(g.TRIANGLE_STRIP,0,4);box.classList.add('on')}catch(e){return}
+    }
+    requestAnimationFrame(draw);
+  }
+  function play(){var r=v.play();if(r)r.catch(function(){})}
+  v.muted=true;play();draw();
+  document.addEventListener('touchstart',play,{once:true});
+  document.addEventListener('click',play,{once:true});
 })();
 </script>
 </body>
