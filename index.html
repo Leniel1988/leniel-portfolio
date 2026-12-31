@@ -2072,7 +2072,7 @@ footer strong{
 @media(prefers-reduced-motion:reduce){.ai-stage,.ai-ring{animation:none}.ai-say span{animation:none}.ai-say span:nth-child(2){opacity:1}}
 </style>
 <style id="ai-full">
-.ai-stage{width:min(100%,calc((100vh - 125px) * .69));max-width:520px}
+.ai-stage{width:min(100%,calc((100vh - 125px) * .601));max-width:520px}
 .ai-ring{left:2%;top:1%;width:80%}
 .ai-me{-webkit-mask-image:linear-gradient(#000 94%,transparent);mask-image:linear-gradient(#000 94%,transparent);transform-origin:bottom;animation:aiBreathe 5s ease-in-out infinite alternate}
 .ai-say{bottom:4%}
@@ -2083,6 +2083,7 @@ footer strong{
 @media(max-width:850px){.ai-stage{width:min(92%,360px)}}
 @media(prefers-reduced-motion:reduce){.ai-me{animation:none}}
 </style>
+<style>.ai-stage .ai-me{animation:none}@media(max-width:850px){.ai-stage{width:min(82%,320px)}}</style>
 </head>
 
 
@@ -2157,7 +2158,7 @@ footer strong{
   <div class="hx-person">
     <div class="ai-stage">
       <span class="ai-ring" aria-hidden="true"></span>
-      <img class="ai-me" src="leniel-full.webp" width="541" height="780" alt="Leniel Bayoran">
+      <picture><source media="(prefers-reduced-motion:reduce)" srcset="leniel-full.webp"><img class="ai-me" src="leniel-avatar-full.webp" width="541" height="900" alt="Leniel Bayoran waving hello"></picture>
       <div class="ai-say"><span>Hi, I'm Leniel 👋</span><span>AI Video Editor</span><span>Product ads · AI drama · Shorts</span><span>From prompt to final cut</span><span>Open to work ✅</span></div>
     </div>
   </div>
